@@ -33,19 +33,19 @@ jobs:
       - name: Install npm dependencies
         run: npm ci
 
-      - name: Grant execute permission
-        run: chmod +x gradlew
+      - name: Grant execute permission to gradlew
+        run: chmod +x android/gradlew
 
       - name: Build Android Release APK
-        run: ./gradlew assembleRelease --no-daemon -Dorg.gradle.jvmargs=-Xmx4g
+        run: cd android && ./gradlew assembleRelease --no-daemon -Dorg.gradle.jvmargs=-Xmx4g
 
       - name: Verify APK
-        run: ls -la app/build/outputs/apk/release/app-release.apk || ls -la android/app/build/outputs/apk/release/app-release.apk || echo "APK path check done"
+        run: ls -la android/app/build/outputs/apk/release/app-release.apk
 
       - name: Upload APK artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: mc-server-manager-apk
-          path: app/build/outputs/apk/release/app-release.apk
+          path: android/app/build/outputs/apk/release/app-release.apk
           retention-days: 30
