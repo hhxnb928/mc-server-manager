@@ -1,5 +1,6 @@
-// src/services/api.ts - 核心API服务：CurseForge/Modrinth、日志、备份、Discord、权限
 import axios from 'axios';
+import Permissions from 'react-native-permissions';
+import { Platform } from 'react-native';
 
 const PAPERMC_API = 'https://api.papermc.io/v2';
 
@@ -99,9 +100,8 @@ export async function stopServer(serverPath: string): Promise<{ success: boolean
 
 export async function requestStoragePermission(): Promise<{ granted: boolean }> {
   try {
-    const Permissions = require('react-native-permissions');
-    const Platform = require('react-native').Platform;
-    const r = await Permissions.request(Platform.select({ android: Permissions.PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE }));
+    const androidPermission = Permissions.PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE;
+    const r = await Permissions.request(androidPermission as any);
     return { granted: r === 'granted' || r === 'limited' };
   } catch { return { granted: true }; }
 }

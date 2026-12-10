@@ -1,5 +1,6 @@
 // src/components/Screens/HomeScreen.tsx - 主页（服务器列表+权限检查）
 import React, { useState, useEffect } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, RefreshControl, ActivityIndicator, Alert, Modal } from 'react-native';
 import ServerCard from '../Cards/ServerCard';
 import { requestStoragePermission, requestNetworkPermission } from '../../services/api';
@@ -21,9 +22,9 @@ const HomeScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     if (!s.granted || !n.granted) setShowPermModal(true);
   };
 
-  const loadServers = () => {
+  const loadServers = async () => {
     try {
-      const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(KEY) : null;
+      const raw = await AsyncStorage.getItem(KEY);
       const list = raw ? JSON.parse(raw) : [
         { id: 's1', name: '生存服务器', version: '1.21.4', status: 'stopped', memory: '2G', loader: 'paper', path: '/sdcard/MinecraftServers/s1' },
         { id: 's2', name: '创造服务器', version: '1.20.1', status: 'running', memory: '4G', loader: 'forge', path: '/sdcard/MinecraftServers/s2' },
